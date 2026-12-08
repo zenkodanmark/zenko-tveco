@@ -26,7 +26,7 @@ jobs:
         env:
           ZENKO_PAGES: "1"
           NITRO_PRESET: github-pages
-          ZENKO_PAGES_BASE: "/"
+          ZENKO_PAGES_BASE: "/zenko-tveco/"
           VITE_AUTH_ENABLED: "false"
       - name: Publish static site
         uses: peaceiris/actions-gh-pages@v4

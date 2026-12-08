@@ -56,6 +56,9 @@ export function projectById(id: string) {
 
 export function seedFix(projectId: string, at: string, jitter = 0): GpsFix {
   const p = projectById(projectId);
+  if (!p) {
+    return { lat: 0, lng: 0, accuracyM: null, altitudeM: null, heading: null, speedMps: null, at, source: "unknown" };
+  }
   return {
     lat: p.lat + jitter * 0.00002,
     lng: p.lng + jitter * 0.00003,
@@ -541,6 +544,7 @@ export const SEED_NEEDS: MaterialNeed[] = [];
 export const SEED_LOGS: YardLog[] = [];
 
 export function seedTodayDays(): Record<string, DayLog> {
+  if (!PROJECTS.length) return {};
   return seedOsvaldoDatalon(copenhagenDate());
 }
 
