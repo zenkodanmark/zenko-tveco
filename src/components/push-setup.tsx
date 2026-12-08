@@ -7,8 +7,8 @@ import { isMasterRole } from "@/lib/seed";
 import { useSessionEmployee } from "@/lib/store";
 import type { Lang } from "@/lib/types";
 
-const ENDPOINT_KEY = "zenko-push-endpoint";
-const OFF_KEY = "zenko-push-off";
+const ENDPOINT_KEY = "tveco-push-endpoint";
+const OFF_KEY = "tveco-push-off";
 
 export function isStandalone() {
   if (typeof window === "undefined") return false;

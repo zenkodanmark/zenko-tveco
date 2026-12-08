@@ -81,7 +81,7 @@ export function yardSnapshotJson(s: YardSnapIn) {
       photos: (d.photos ?? []).length,
     }));
   const payload = {
-    kind: "zenko-admin-backup",
+    kind: "tveco-admin-backup",
     version: 2,
     at: new Date().toISOString(),
     serial: s.serial ?? null,

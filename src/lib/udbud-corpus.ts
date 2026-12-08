@@ -42,7 +42,7 @@ Bygningsdele: 00.03.01 Stilladser, 00.03.02 Leje af stilladser, person- og mater
 Stillads defineres som midlertidig konstruktion til understøtning, adgangsvej og arbejdsplatform.
 Arbejdsstilladser skal opstilles i overensstemmelse med stilladsleverandørens brugsanvisning.
 Generelt vedr. stilladser henvises til BSB og PSS.
-Stillads på Hillerødsholm leveres og flyttes af HAKI. Zenko rører ikke fodplader eller stillads uden HAKI.
+Stillads på Hillerødsholm leveres og flyttes af HAKI. Tveco rører ikke fodplader eller stillads uden HAKI.
 Koordinering med facade, hulmursisolering, omfugning og tag. Totaloverdækning indgår.`,
     },
     {

@@ -11,7 +11,7 @@ const CHIPS_HILLEROD = [
   { label: "Hulmursisolering?", q: "Hvilken hulmursisolering skal vi bruge, og hvad er λD?" },
   { label: "Tegl?", q: "Hvilken tegl / maskinsten står der i udbuddet?" },
   { label: "Mørtel?", q: "Hvilken mørtel til opmuring og omfugning?" },
-  { label: "Stillads?", q: "Hvem leverer stillads, og må Zenko røre fodplader?" },
+  { label: "Stillads?", q: "Hvem leverer stillads, og må Tveco røre fodplader?" },
   { label: "Omfugning?", q: "Hvad siger udbuddet om omfugning — dybde, mørtel, temperatur?" },
   { label: "Bindere?", q: "Hvor mange bindere pr. m², dimension og indboring?" },
 ];

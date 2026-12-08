@@ -85,11 +85,11 @@ export function SagerPane({
 
   useEffect(() => {
     try {
-      const id = window.sessionStorage.getItem("zenko-open-job");
+      const id = window.sessionStorage.getItem("tveco-open-job");
       if (id && projects.some((p) => p.id === id)) {
         setMode("job");
         setPick(id);
-        window.sessionStorage.removeItem("zenko-open-job");
+        window.sessionStorage.removeItem("tveco-open-job");
       }
     } catch {
       /* */

@@ -774,7 +774,7 @@ function ChatPdfSheet({
         </GhostButton>
       </div>
       <article className="mx-auto max-w-2xl bg-paper px-6 py-8 text-ink">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Zenko Danmark</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Tveco</p>
         <h1 className="font-display text-3xl text-navy">{t(lang, "chatTitle")}</h1>
         <p className="mt-1 text-sm text-muted">{copenhagenDate()} · {msgs.length}</p>
         <ul className="mt-6 space-y-4">

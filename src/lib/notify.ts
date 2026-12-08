@@ -214,7 +214,7 @@ export function flashBrowser(title: string, body: string) {
   if (typeof Notification === "undefined") return;
   if (Notification.permission !== "granted") return;
   try {
-    new Notification(title, { body, icon: "/zenko-logo.svg" });
+    new Notification(title, { body, icon: "/tveco-logo.svg" });
   } catch {
     /* iframe / denied */
   }

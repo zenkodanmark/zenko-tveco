@@ -5,7 +5,7 @@ import { sagHead } from "@/components/sag-shell";
 const Inner = lazy(() => import("@/components/sag-desk").then((m) => ({ default: m.SagTbListRoute })));
 
 export const Route = createFileRoute("/sag/$slug/tb/")({
-  head: ({ params }) => sagHead(`Tilbud · ${params.slug} · Zenko`, "Tilbud fra Zenko Danmark."),
+  head: ({ params }) => sagHead(`Tilbud · ${params.slug} · Tveco`, "Tilbud fra Tveco."),
   component: () => (
     <Suspense fallback={null}>
       <Inner />

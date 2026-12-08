@@ -43,6 +43,7 @@ import { rememberDrive, type DriveMap } from "./drive";
 import { applyArchive, applyReopen, ensureProjectHandover } from "./job-archive";
 import { isMaterialNeed, matchModtagelse, orderLines, scanBehov } from "./material";
 import { seedDrivePhotos } from "./ks-drive";
+import { CLOUD_ON } from "./firm";
 import { allocateZNumber, movedSource } from "./report-serial";
 import type {
   Assignment,
@@ -426,6 +427,7 @@ function queueSoftrHydrate() {
   else window.setTimeout(start, 60);
 }
 function queueYardPush(json: string) {
+  if (!CLOUD_ON) return;
   if (typeof window === "undefined") return;
   if (persistPushPaused) return;
   try {
@@ -565,11 +567,11 @@ export const useYard = create<YardState>()(
   openOnSitePick: false,
   adminFolderId: "",
   serial: {
-    as: 6,
+    as: 1,
     tb: 1,
-    tf: 7,
-    er: 3,
-    ks: 5,
+    tf: 1,
+    er: 1,
+    ks: 1,
     fb: 1,
     mo: 1
   },

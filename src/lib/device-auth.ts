@@ -1,9 +1,9 @@
 import type { Role } from "./types.ts";
 
-const WHO_KEY = "zenko-who";
-const PUSH_USER_KEY = "zenko-push-user";
-const OUT_KEY = "zenko-logged-out";
-const COOKIE = "zenko_who";
+const WHO_KEY = "tveco-who";
+const PUSH_USER_KEY = "tveco-push-user";
+const OUT_KEY = "tveco-logged-out";
+const COOKIE = "tveco_who";
 
 export type DeviceUser = { id: string; role: Role };
 

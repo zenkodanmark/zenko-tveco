@@ -3,6 +3,7 @@ import { ASSIGNMENTS, EMPLOYEES } from "./seed.ts";
 import { masterEmployeeIds, sendPush } from "./push-send.ts";
 import { sendSlack } from "./slack-send.ts";
 import { sbSelect, sbUpsert } from "./supabase-admin.server.ts";
+import { CLOUD_ON } from "./firm.ts";
 import {
   chatFromRow,
   chatToRow,
@@ -34,6 +35,7 @@ const empty = {
 };
 
 export const pullYard = createServerFn({ method: "GET" }).handler(async () => {
+  if (!CLOUD_ON) return { ...empty, ok: true as const };
   try {
     const [todos, chats, ks, days, needs, orders] = await Promise.all([
       sbSelect("todos"),
@@ -61,6 +63,7 @@ export const pullYard = createServerFn({ method: "GET" }).handler(async () => {
 export const saveYardTodo = createServerFn({ method: "POST" })
   .validator((input: { todo: Todo; isNew: boolean; actorId: string }) => input)
   .handler(async ({ data }) => {
+    if (!CLOUD_ON) return { ok: false as const };
     try {
       const wrote = await sbUpsert("todos", todoToRow(data.todo));
       if (!wrote.ok) return { ok: false as const };
@@ -80,6 +83,7 @@ export const saveYardTodo = createServerFn({ method: "POST" })
 export const saveYardChat = createServerFn({ method: "POST" })
   .validator((input: { chat: ChatMessage; actorId: string }) => input)
   .handler(async ({ data }) => {
+    if (!CLOUD_ON) return { ok: false as const };
     try {
       const wrote = await sbUpsert("messages", chatToRow(data.chat));
       if (!wrote.ok) return { ok: false as const };
@@ -104,6 +108,7 @@ export const saveYardChat = createServerFn({ method: "POST" })
 export const saveYardKs = createServerFn({ method: "POST" })
   .validator((input: { report: KsReport; isNew: boolean; actorId: string }) => input)
   .handler(async ({ data }) => {
+    if (!CLOUD_ON) return { ok: false as const };
     try {
       const wrote = await sbUpsert("ks_reports", ksToRow(data.report));
       if (!wrote.ok) return { ok: false as const };
@@ -129,6 +134,7 @@ export const saveYardKs = createServerFn({ method: "POST" })
 export const saveYardDay = createServerFn({ method: "POST" })
   .validator((input: { id: string; day: DayLog; event: "checkin" | "checkout" | null; actorId: string; name?: string }) => input)
   .handler(async ({ data }) => {
+    if (!CLOUD_ON) return { ok: false as const };
     try {
       const wrote = await sbUpsert("day_logs", dayToRow(data.day, data.id));
       if (!wrote.ok) return { ok: false as const };
@@ -156,6 +162,7 @@ export const saveYardDay = createServerFn({ method: "POST" })
 export const saveYardNeed = createServerFn({ method: "POST" })
   .validator((input: { need: MaterialNeed; actorId: string }) => input)
   .handler(async ({ data }) => {
+    if (!CLOUD_ON) return { ok: false as const };
     try {
       const wrote = await sbUpsert("needs", needToRow(data.need));
       return { ok: wrote.ok };
@@ -167,6 +174,7 @@ export const saveYardNeed = createServerFn({ method: "POST" })
 export const saveYardOrder = createServerFn({ method: "POST" })
   .validator((input: { order: MaterialOrder; actorId: string }) => input)
   .handler(async ({ data }) => {
+    if (!CLOUD_ON) return { ok: false as const };
     try {
       const wrote = await sbUpsert("orders", orderToRow(data.order));
       return { ok: wrote.ok };

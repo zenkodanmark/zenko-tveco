@@ -30,7 +30,7 @@ export async function compressImageFile(file: File, caption?: string): Promise<{
   ctx.fillRect(0, h - bar - 4, w, 4);
   ctx.fillStyle = "#f7f1ea";
   ctx.font = "600 16px 'Barlow Condensed', sans-serif";
-  ctx.fillText("ZENKO PLADS", 14, h - bar + 22);
+  ctx.fillText("TVECO", 14, h - bar + 22);
   if (caption) {
     ctx.font = "500 12px 'Source Sans 3', sans-serif";
     const lines = wrapCaption(ctx, caption, w - 28);
@@ -72,7 +72,7 @@ export function makeFieldDemo(label: string) {
   ctx.fillRect(0, h - 120, w, 120);
   ctx.fillStyle = "#f7f1ea";
   ctx.font = "600 28px 'Barlow Condensed', sans-serif";
-  ctx.fillText("ZENKO PLADS  ·  FELT", 28, h - 70);
+  ctx.fillText("TVECO  ·  FELT", 28, h - 70);
   ctx.font = "500 20px 'Source Sans 3', sans-serif";
   ctx.fillText(label, 28, h - 36);
   return { dataUrl: canvas.toDataURL("image/jpeg", 0.72), width: w, height: h };

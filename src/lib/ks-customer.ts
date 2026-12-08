@@ -267,7 +267,7 @@ export function toKundeReport(report: KsReport, job: Project, photos: KsPhoto[])
     number: report.number,
     pad: padReportNo(report.number),
     createdAt: report.createdAt,
-    employeeName: report.employeeName || "Zenko",
+    employeeName: report.employeeName || "Tveco",
     location: report.location || "",
     point: pointCodeOf(report) || report.point,
     part,
@@ -398,7 +398,7 @@ export function pdfFilename(job: KundeJobMeta, iso = new Date().toISOString()) {
   const day = iso.slice(0, 10);
   const sag = slugFromName(job.name).replace(/-/g, "") || "sag";
   const trade = slugFromName(job.trade).replace(/-/g, "") || "murvaerk";
-  return `Zenko_KS_${sag}_${trade}_${day}.pdf`;
+  return `Tveco_KS_${sag}_${trade}_${day}.pdf`;
 }
 
 export type KundeReportPayload = KundeReportView;

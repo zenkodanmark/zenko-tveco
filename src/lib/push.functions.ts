@@ -47,7 +47,7 @@ export const sendTestPush = createServerFn({ method: "POST" })
     const res = await sendPush({
       kind: "test",
       title: "Ny to-do",
-      body: "Test fra Zenko Plads. Push virker på denne telefon.",
+      body: "Test fra Tveco. Push virker på denne telefon.",
       url: "/mester?open=todo",
       toIds: [data.employeeId],
     });

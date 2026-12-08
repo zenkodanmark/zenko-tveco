@@ -29,11 +29,11 @@ export const PAGE_H = 841.89;
 export const MARGIN = 48;
 export const INNER_W = PAGE_W - MARGIN * 2;
 export const PHOTO_MAX_H = 240;
-export const CREAM = rgb(250 / 255, 248 / 255, 244 / 255);
-export const TERRACOTTA = rgb(196 / 255, 92 / 255, 62 / 255);
-export const NAVY = rgb(26 / 255, 43 / 255, 51 / 255);
-export const INK = rgb(28 / 255, 25 / 255, 23 / 255);
-export const MUTED = rgb(74 / 255, 69 / 255, 63 / 255);
+export const CREAM = rgb(245 / 255, 248 / 255, 252 / 255);
+export const TERRACOTTA = rgb(31 / 255, 111 / 255, 235 / 255);
+export const NAVY = rgb(14 / 255, 47 / 255, 92 / 255);
+export const INK = rgb(12 / 255, 27 / 255, 51 / 255);
+export const MUTED = rgb(61 / 255, 82 / 255, 112 / 255);
 
 export const PDF_FONT_REGULAR = "NotoSans-Regular.ttf";
 export const PDF_FONT_BOLD = "NotoSans-Bold.ttf";
@@ -352,8 +352,8 @@ export async function drawPdfBytes(
 
   const heading = headingFor(doc.kind, doc.number);
   ensure(88);
-  text("ZENKO DANMARK", MARGIN, y - 12, 10, bold, NAVY);
-  text(`CVR ${"42285757"}`, MARGIN, y - 26, 9, font, MUTED);
+  text("TVECO", MARGIN, y - 12, 10, bold, NAVY);
+  text(`CVR ${"33045069"}`, MARGIN, y - 26, 9, font, MUTED);
   text(heading, MARGIN, y - 52, 16, bold, TERRACOTTA);
   y -= 70;
   if (copy.title) {

@@ -16,5 +16,5 @@ export const LETTERHEAD = {
   line: FIRM_LINE,
   mail: FIRM_MAIL,
   cvr: `CVR ${FIRM_CVR}`,
-  mark: "ZENKO DANMARK",
+  mark: "TVECO",
 };

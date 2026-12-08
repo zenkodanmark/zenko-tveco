@@ -173,7 +173,7 @@ function KundeReportBody({ report, jobName, slug, print }: { report: KundeReport
     ["Byggesag", jobName],
     ["Dato", dmy(report.createdAt)],
     ["Lokation", report.location],
-    ["Kontrol udført af", "Zenko Danmark · CVR 42285757"],
+    ["Kontrol udført af", "Tveco · CVR 33045069"],
     ["Kontrolomfang", report.qcScope],
     ["Metode", report.qcMethod],
     ["Godkendelseskriterie", report.criteria],
@@ -283,7 +283,7 @@ export function KundeKomplet({ site }: { site: KundeSite | null }) {
         </div>
 
         <section className="ks-forside">
-          <p className="text-[0.7rem] font-medium tracking-[0.28em]">ZENKO DANMARK</p>
+          <p className="text-[0.7rem] font-medium tracking-[0.28em]">TVECO</p>
           <h1 className="mt-8 text-[clamp(2.4rem,7vw,4.2rem)] leading-[1.05] font-light">{job.name}</h1>
           <KundeMetaGrid rows={rows} />
           <p className="mt-8 text-sm text-kunde-muted">KS-aflevering · {dmy(new Date().toISOString())}</p>

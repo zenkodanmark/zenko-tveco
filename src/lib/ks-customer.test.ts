@@ -100,7 +100,7 @@ test("PDF-filnavn følger skabelonen", () => {
     { name: "Hillerødsholm", trade: "Murværk", slug: "hilleroedsholm", projectId: "job-hillerodsholm" } as ReturnType<typeof import("./ks-customer.ts").kundeMeta>,
     "2026-09-04T10:00:00.000Z",
   );
-  assert.equal(name, "Zenko_KS_hilleroedsholm_murvaerk_2026-09-04.pdf");
+  assert.equal(name, "Tveco_KS_hilleroedsholm_murvaerk_2026-09-04.pdf");
 });
 
 test("toKundeReport dropper filnavne og timer", () => {

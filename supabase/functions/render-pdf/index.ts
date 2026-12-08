@@ -334,8 +334,8 @@ Deno.serve(async (req) => {
     };
 
     ensure(80);
-    text("ZENKO DANMARK", MARGIN, y - 12, 10, bold, NAVY);
-    text("CVR 42285757", MARGIN, y - 26, 9, font, MUTED);
+    text("TVECO", MARGIN, y - 12, 10, bold, NAVY);
+    text("CVR 33045069", MARGIN, y - 26, 9, font, MUTED);
     text(headingFor(kind, number), MARGIN, y - 52, 16, bold, TERRACOTTA);
     y -= 70;
     if (copy.title) {

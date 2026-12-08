@@ -71,7 +71,7 @@ export function reportSharePath(kind: ShareKind, number: string) {
   return `/r/${kind}/${shareSlug(number)}`;
 }
 
-export const LIVE_APP_ORIGIN = "https://zenkodanmark.github.io";
+export const LIVE_APP_ORIGIN = "https://zenkodanmark.github.io/zenko-tveco";
 
 export function publicAppOrigin(from?: string) {
   const env =
@@ -216,7 +216,7 @@ export function buildKsSharePayload(report: KsReport, job: Project, photos: KsPh
       employeeName: report.employeeName || "",
       process: report.process || "Murerarbejde",
       trade: report.trade || "Murer",
-      company: report.company || "Zenko Danmark ApS",
+      company: report.company || "Tveco ApS",
       qcScope: report.qcScope || "",
       qcMethod: report.qcMethod || "",
       approved: report.approved === false ? "Nej" : "Ja",
@@ -283,6 +283,6 @@ export function reportMailCopy(row: ReportSharePayload, url: string) {
   const headline = row.title || row.number;
   return {
     subject: `${kind} ${row.number} — ${row.projectName}`,
-    body: `Hej,\n\nHer er ${kind.toLowerCase()} ${row.number} vedr. ${headline} på ${row.projectName}.\n\nÅbn rapporten her (kun rapporten — ingen login, ingen app):\n${url}\n\nVenlig hilsen\nZenko Danmark`,
+    body: `Hej,\n\nHer er ${kind.toLowerCase()} ${row.number} vedr. ${headline} på ${row.projectName}.\n\nÅbn rapporten her (kun rapporten — ingen login, ingen app):\n${url}\n\nVenlig hilsen\nTveco`,
   };
 }

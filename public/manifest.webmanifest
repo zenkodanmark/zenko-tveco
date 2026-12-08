@@ -1,12 +1,12 @@
 {
-  "name": "Zenko Tveco",
+  "name": "Tveco",
   "short_name": "Tveco",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#1a2b33",
-  "theme_color": "#1a2b33",
+  "background_color": "#0e2f5c",
+  "theme_color": "#0e2f5c",
   "icons": [
     {
       "src": "apple-touch-icon.png",

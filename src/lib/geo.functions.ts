@@ -19,7 +19,7 @@ async function fromNominatim(lat: number, lng: number): Promise<string> {
     headers: {
       Accept: "application/json",
       "Accept-Language": "da",
-      "User-Agent": "ZenkoPlads/1.0 (zenko.danmark@gmail.com)",
+      "User-Agent": "TvecoPlads/1.0 (zenko.danmark@gmail.com)",
     },
   });
   if (!res.ok) return "";

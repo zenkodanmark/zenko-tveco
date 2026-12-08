@@ -30,8 +30,8 @@ export const setSlackWebhook = createServerFn({ method: "POST" })
 export const sendSlackTest = createServerFn({ method: "POST" }).handler(async () => {
   if (!(await slackIsConfigured())) return { ok: false as const, sent: false, missing: true };
   const res = await sendSlack({
-    title: "Zenko test",
-    body: "Zenko test. Hvis du ser det her på telefonen, virker Slack.",
+    title: "Tveco test",
+    body: "Tveco test. Hvis du ser det her på telefonen, virker Slack.",
   });
   return { ok: res.ok, sent: res.ok, missing: false };
 });

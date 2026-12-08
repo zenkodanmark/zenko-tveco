@@ -652,14 +652,14 @@ function A4({ children, white }: { children: ReactNode; white?: boolean }) {
 }
 
 function LogoMark() {
-  return <img src="/zenko-logo.svg" alt="ZENKO DANMARK" className="mb-2 ml-auto h-16 w-16 object-contain" />;
+  return <img src="/tveco-logo.svg" alt="TVECO" className="mb-2 ml-auto h-16 w-16 object-contain" />;
 }
 
 function FirmBlock({ align = "right" }: { align?: "right" | "left" }) {
   return (
     <div className={align === "right" ? "text-right text-sm" : "text-sm"}>
       <LogoMark />
-      <div className="font-bold">ZENKO DANMARK</div>
+      <div className="font-bold">TVECO</div>
       <div className="text-gray-700">CVR: {FIRM_CVR}</div>
       <div className="text-gray-700">{FIRM_MAIL}</div>
     </div>
@@ -783,7 +783,7 @@ export function TfDoc({ tf, onAnswer }: { tf: Tf; onAnswer?: (answer: string) =>
       <div className="flex items-start justify-between gap-4">
         <h1 className="text-3xl font-bold">Teknisk Forespørgsel</h1>
         <div className="text-right text-sm">
-          <div className="font-bold">ZENKO DANMARK</div>
+          <div className="font-bold">TVECO</div>
           <div className="text-gray-700">CVR: {FIRM_CVR}</div>
           <div className="text-gray-700">{FIRM_MAIL}</div>
         </div>
@@ -872,7 +872,7 @@ export function EntDoc({ ent }: { ent: Entrepreneur }) {
           </p>
         </div>
         <div className="text-right">
-          <p className="text-lg font-semibold">Zenko Danmark Aps</p>
+          <p className="text-lg font-semibold">Tveco</p>
           <p className="text-gray-600">CVR: {FIRM_CVR}</p>
         </div>
       </div>
@@ -1040,7 +1040,7 @@ export function KsDoc({ report, photos }: { report: KsReport; photos: KsPhoto[] 
         <h1 className="font-display text-5xl font-semibold tracking-tight">Proceskontrol</h1>
         <div className="text-right">
           <p className="text-lg text-gray-800">Nr. {report.number}</p>
-          <img src="/zenko-logo.svg" alt="ZENKO DANMARK" className="ml-auto mt-2 h-16 w-16 object-contain" />
+          <img src="/tveco-logo.svg" alt="TVECO" className="ml-auto mt-2 h-16 w-16 object-contain" />
         </div>
       </div>
 
@@ -1053,7 +1053,7 @@ export function KsDoc({ report, photos }: { report: KsReport; photos: KsPhoto[] 
         <KsField label="Tid">{copenhagenTime(report.createdAt)}</KsField>
         <KsField label="Dato">{dmyDash(report.createdAt)}</KsField>
         <KsField label="Projekt">{job.name}</KsField>
-        <KsField label="Firma">{report.company ?? "Zenko Danmark Aps"}</KsField>
+        <KsField label="Firma">{report.company ?? "Tveco"}</KsField>
         <KsField label="Proces">{report.process ?? "Murerarbejde"}</KsField>
         <KsField label="Fag">{report.trade ?? "Murer"}</KsField>
         <KsField label="Godkendt">{approved ? "Ja" : "Nej"}</KsField>

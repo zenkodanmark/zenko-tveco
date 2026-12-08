@@ -95,7 +95,7 @@ export function tfMailCopy(row: { number: string; title: string; projectName: st
   const headline = row.title || row.number;
   return {
     subject: `Teknisk forespørgsel ${row.number} — ${row.projectName}`,
-    body: `Hej,\n\nHer er teknisk forespørgsel ${row.number} vedr. ${headline} på ${row.projectName}.\n\nÅbn rapporten her (kun rapporten — ingen login, ingen app):\n${url}\n\nI kan se spørgsmålet, billederne og svare direkte i rapporten.\n\nVenlig hilsen\nZenko Danmark`,
+    body: `Hej,\n\nHer er teknisk forespørgsel ${row.number} vedr. ${headline} på ${row.projectName}.\n\nÅbn rapporten her (kun rapporten — ingen login, ingen app):\n${url}\n\nI kan se spørgsmålet, billederne og svare direkte i rapporten.\n\nVenlig hilsen\nTveco`,
   };
 }
 

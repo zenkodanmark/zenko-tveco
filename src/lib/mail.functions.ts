@@ -197,7 +197,7 @@ export const askSagMail = createServerFn({ method: "POST" })
     const grok = packed.length > 40
       ? await grokChat({
           system:
-            "Du er Zenko Danmarks mail-bot for murermester Ole. Du læser sagens Gmail og byggemøder. Svar på dansk, konkret. Citér afsender og dato. Prioritér LIN (Lars Ingtrup), byggemøder, sikkerhedsmøder, aftalesedler, tilkøb og åbne krav. Hvis mester følger op, husk samtalen. Hvis det ikke står i mailen, sig det ærligt. Ingen indledning.",
+            "Du er Tvecos mail-bot for murermester Ole. Du læser sagens Gmail og byggemøder. Svar på dansk, konkret. Citér afsender og dato. Prioritér LIN (Lars Ingtrup), byggemøder, sikkerhedsmøder, aftalesedler, tilkøb og åbne krav. Hvis mester følger op, husk samtalen. Hvis det ikke står i mailen, sig det ærligt. Ingen indledning.",
           user: `Sag: ${data.projectName}\nSpørgsmål: ${query.slice(0, 600)}\n\nMail og møder:\n${packed}`,
           history: data.history,
           maxTokens: 700,
@@ -230,7 +230,7 @@ export const briefSagMail = createServerFn({ method: "POST" })
     const grok = packed.length > 80
       ? await grokChat({
           system:
-            "Du er Zenko Danmarks mail-bot. Lav et kort dags-overblik til mester på dansk: møder (næste dato), LIN-aftaler, tilkøb/aftalesedler, åbne krav/faktura. Max 8 sætninger. Citér dato og afsender. Ingen indledning.",
+            "Du er Tvecos mail-bot. Lav et kort dags-overblik til mester på dansk: møder (næste dato), LIN-aftaler, tilkøb/aftalesedler, åbne krav/faktura. Max 8 sætninger. Citér dato og afsender. Ingen indledning.",
           user: `Sag: ${data.projectName}\n\nMail:\n${packed}`,
           maxTokens: 450,
           timeoutMs: 16000,

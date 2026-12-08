@@ -78,6 +78,7 @@ async function applyPull() {
 export function YardSyncHost() {
   const seeded = useRef(false);
   useEffect(() => {
+    if (!CLOUD_ON) return;
     let live = true;
     void applyPull().catch(() => {});
     const unsub = onYardEvent((ev) => {

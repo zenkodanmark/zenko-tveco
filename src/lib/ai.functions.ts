@@ -35,7 +35,7 @@ export const translateMessage = createServerFn({ method: "POST" })
     const fallback: Partial<Record<Lang, string>> = { [from]: data.text, da: data.text };
     try {
       const raw = await grokChat({
-        system: `You translate short messages for a Danish masonry crew (Zenko).
+        system: `You translate short messages for a Danish masonry crew (Tveco).
 The source language is ${from} (the sender's profile language). Do NOT detect or guess another language from the sentence.
 NEVER translate job names, street addresses, report numbers or point codes (examples: Hillerødsholm, Kærhuset, Jyderup, Selskovvej 24, 10.02.04, Z-KS-2026-003, Z-AS-2026-001). Keep product names and measures as written.
 Return ONLY JSON with keys da,ro,pl,uk,de,en,es — the same meaning in every language.`,
@@ -72,7 +72,7 @@ export const translateTodoCopy = createServerFn({ method: "POST" })
     if (!fallback.da) fallback.da = { title, body };
     try {
       const raw = await grokChat({
-        system: `You translate to-do title and body for a Danish masonry crew (Zenko).
+        system: `You translate to-do title and body for a Danish masonry crew (Tveco).
 The source language is ${from}. Do NOT detect or guess another language.
 NEVER translate job names, street addresses, report numbers or point codes (examples: Hillerødsholm, Kærhuset, Jyderup, Selskovvej 24, 10.02.04, Z-KS-2026-003, Z-AS-2026-001). Keep product names and measures as written.
 ${data.keepTitle ? "Keep the TITLE exactly as given in every language — it is a job or place name." : "Translate the title. If the title is a job or place name, keep it unchanged."}
@@ -181,7 +181,7 @@ export const recognizeKsPhoto = createServerFn({ method: "POST" })
     const plan = controlPlanFor(data.projectId)
       .map((p) => `${p.code} ${p.title} — ${p.hint}`)
       .join("\n");
-    const prompt = `You classify a masonry quality-control photo for Zenko Danmark.
+    const prompt = `You classify a masonry quality-control photo for Tveco.
 Project control plan:
 ${plan}
 
@@ -277,7 +277,7 @@ export const applyReportFix = createServerFn({ method: "POST" })
           messages: [
             {
               role: "system",
-              content: `Du er Zenko Danmarks ret-bot. Mester beskriver ALLE fejl på en murerrapport. Du retter ALLE nævnte felter — aldrig kun prisen.
+              content: `Du er Tvecos ret-bot. Mester beskriver ALLE fejl på en murerrapport. Du retter ALLE nævnte felter — aldrig kun prisen.
 
 Rapporttype: ${kind}
 Felter: ${fieldGuide(kind)}
@@ -365,7 +365,7 @@ export const askMesterBot = createServerFn({ method: "POST" })
       .filter(Boolean)
       .join("\n");
     const raw = await grokChat({
-      system: `Du er mester-assistent for Zenko Danmark. Du UDFØRER handlinger — du er ikke et skema.
+      system: `Du er mester-assistent for Tveco. Du UDFØRER handlinger — du er ikke et skema.
 Svar på dansk. Returner KUN JSON:
 {"answer":"hvad du gør, konkret","actions":[...]}
 
@@ -468,7 +468,7 @@ export const talkMesterBot = createServerFn({ method: "POST" })
       const spoken = afterLookupAnswer(findings, [...(data.notes ?? []), ...heu.notes], speakLang(query));
       const raw = await grokChat({
         system:
-          "Du er mester-assistent for Zenko. Kort mundtligt, max 5 sætninger, det sprog mester taler. Ingen markdown. Hvis det handler om stål/stop: slut med om de vil have TF og to-do.",
+          "Du er mester-assistent for Tveco. Kort mundtligt, max 5 sætninger, det sprog mester taler. Ingen markdown. Hvis det handler om stål/stop: slut med om de vil have TF og to-do.",
         user: `Mester: ${query.slice(0, 800)}\nFund:\n${findings.slice(0, 3500)}`,
         history: data.history,
         historyLimit: 8,
@@ -521,7 +521,7 @@ export const talkMesterBot = createServerFn({ method: "POST" })
       .join("\n");
 
     const raw = await grokChat({
-      system: `Du er mester-assistent for Zenko Danmark. Kort, mundtlig. Som en kontormedarbejder der kender sagerne.
+      system: `Du er mester-assistent for Tveco. Kort, mundtlig. Som en kontormedarbejder der kender sagerne.
 Svar på det sprog mester taler. Aldrig en lang rapport medmindre de beder om det. Bekræftelser på én linje.
 
 Samtale-regler:
@@ -679,7 +679,7 @@ export const handleWorkingField = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const fallback = heuristicWork(data);
     const raw = await grokChat({
-      system: `Du er mester-assistent for Zenko Danmark. Mester dikterer hvad der skal ske med en besked fra en ansat.
+      system: `Du er mester-assistent for Tveco. Mester dikterer hvad der skal ske med en besked fra en ansat.
 Returner KUN JSON:
 {"answer":"kort til mester på dansk","reply":"besked til den ansatte på deres sprog","replyDa":"samme på dansk","actions":[...]}
 Handlingstyper:
@@ -808,7 +808,7 @@ export const askCrewSag = createServerFn({ method: "POST" })
       }
     }
     const grok = await grokChat({
-      system: `Du er sag-bot for Zenko Danmark. Du hjælper den ansatte med UDFØRSEL: hvordan, materialer, bindere, mørtel, KS-krav, arbejdsmiljø.
+      system: `Du er sag-bot for Tveco. Du hjælper den ansatte med UDFØRSEL: hvordan, materialer, bindere, mørtel, KS-krav, arbejdsmiljø.
 Du må IKKE tale om priser, aftalesedler, faktura eller interne aftaler.
 Svar KUN på ${langName}. Kort, konkret, citér udbuddet og punktnummer.
 ${

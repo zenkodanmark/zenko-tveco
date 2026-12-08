@@ -117,6 +117,7 @@ export async function refreshCrewFromCloud(): Promise<Employee[] | null> {
 }
 
 export async function publishEmployee(emp: Employee) {
+  if (!CLOUD_ON) return;
   if (isDummyEmployee(emp)) return;
   try {
     const { supabase } = await import("./supabase");

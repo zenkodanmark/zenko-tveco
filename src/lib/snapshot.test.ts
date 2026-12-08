@@ -50,7 +50,7 @@ test("snapshot er JSON uden billeddata", () => {
     chats: [],
   });
   const obj = JSON.parse(json) as { kind: string; hours: { note: string }[]; plans: { title: string }[] };
-  assert.equal(obj.kind, "zenko-admin-backup");
+  assert.equal(obj.kind, "tveco-admin-backup");
   assert.equal(obj.plans[0]?.title, "Fugearbejde");
   assert.equal(obj.hours[0]?.note, "filsning");
   assert.equal(json.includes("data:image"), false);

@@ -8,7 +8,7 @@ export const Route = createFileRoute("/sag/$slug/samling")({
   validateSearch: (search: Record<string, unknown>) => ({
     n: typeof search.n === "string" ? search.n : "",
   }),
-  head: ({ params }) => sagHead(`Aftalesedler · ${params.slug} · Zenko`, "Samling af aftalesedler fra Zenko Danmark."),
+  head: ({ params }) => sagHead(`Aftalesedler · ${params.slug} · Tveco`, "Samling af aftalesedler fra Tveco."),
   component: () => (
     <Suspense fallback={null}>
       <Inner />

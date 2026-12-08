@@ -158,7 +158,7 @@ export function formatOrdreTxt(order: MaPublicOrder): string {
     })
     .join("\n\n");
   return [
-    "ZENKO MA",
+    "TVECO",
     order.label,
     `Sag: ${order.sag}`,
     `Adresse: ${order.address}`,

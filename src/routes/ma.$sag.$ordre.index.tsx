@@ -5,7 +5,7 @@ import { publicHead } from "@/lib/route-guards";
 const Inner = lazy(() => import("@/components/ma-desk").then((m) => ({ default: m.MaHomeRoute })));
 
 export const Route = createFileRoute("/ma/$sag/$ordre/")({
-  head: ({ params }) => publicHead(`MA-${params.ordre} · Zenko`, "Materialebestilling fra Zenko Danmark.", "#fffaf6"),
+  head: ({ params }) => publicHead(`MA-${params.ordre} · Tveco`, "Materialebestilling fra Tveco.", "#f5f8fc"),
   component: () => (
     <Suspense fallback={null}>
       <Inner />

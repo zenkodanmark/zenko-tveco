@@ -13,5 +13,5 @@ export const Route = createFileRoute("/tf/$token")({
       </Suspense>
     );
   },
-  head: () => publicHead("Teknisk forespørgsel · Zenko", "Teknisk forespørgsel fra Zenko Danmark."),
+  head: () => publicHead("Teknisk forespørgsel · Tveco", "Teknisk forespørgsel fra Tveco."),
 });

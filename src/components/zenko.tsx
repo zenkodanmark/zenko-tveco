@@ -3,14 +3,10 @@ import { cn } from "@/lib/cn";
 
 export function BrickMark({ className, light }: { className?: string; light?: boolean }) {
   return (
-    <svg viewBox="0 0 48 40" className={cn(light ? "text-brick-soft" : "text-brick", className)} aria-hidden="true" fill="currentColor">
-      <rect x="1" y="1" width="22" height="11" rx="1.5" />
-      <rect x="25" y="1" width="22" height="11" rx="1.5" />
-      <rect x="1" y="14.5" width="10" height="11" rx="1.5" />
-      <rect x="13" y="14.5" width="22" height="11" rx="1.5" />
-      <rect x="37" y="14.5" width="10" height="11" rx="1.5" />
-      <rect x="1" y="28" width="22" height="11" rx="1.5" />
-      <rect x="25" y="28" width="22" height="11" rx="1.5" />
+    <svg viewBox="0 0 48 48" className={cn(light ? "text-brick-soft" : "text-brick", className)} aria-hidden="true">
+      <rect x="4" y="8" width="40" height="7" rx="1.5" fill="currentColor" />
+      <rect x="20" y="8" width="8" height="22" rx="1.5" fill="currentColor" />
+      <path d="M6 40c6-5 10-5 16 0s10 5 16 0" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
     </svg>
   );
 }
@@ -19,7 +15,7 @@ export function Wordmark({ light }: { light?: boolean }) {
   return (
     <div className="flex items-center gap-2.5" data-testid="wordmark">
       <img
-        src="/icons/apple-touch-icon.png"
+        src="/tveco-logo.svg"
         alt=""
         width={36}
         height={36}

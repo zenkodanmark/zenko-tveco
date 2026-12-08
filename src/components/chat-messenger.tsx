@@ -624,7 +624,7 @@ export function ChatPane({ lang, projectId }: { lang: Lang; projectId: string })
         <div className="chat-thread fixed inset-0 z-[55] flex flex-col pt-[max(0.25rem,env(safe-area-inset-top))] pb-[max(0.25rem,env(safe-area-inset-bottom))]">
           <div className="flex shrink-0 items-center gap-2 px-3 py-2">
             <ThreadBack onClick={closeThread} label={t(me.language, "back")} />
-            <p className="min-w-0 flex-1 truncate text-center text-[15px] font-medium text-[#fffaf6]">{headerNames || t(lang, "chatNew")}</p>
+            <p className="min-w-0 flex-1 truncate text-center text-[15px] font-medium text-[#f5f8fc]">{headerNames || t(lang, "chatNew")}</p>
             <span className="inline-flex size-11 shrink-0" aria-hidden />
           </div>
           <div className="shrink-0 px-3 pb-2">
@@ -660,7 +660,7 @@ export function ChatPane({ lang, projectId }: { lang: Lang; projectId: string })
                       <img src={p.dataUrl} alt="" className="size-16 rounded-[20px] object-cover" />
                       <button
                         type="button"
-                        className="absolute right-1 top-1 inline-flex size-5 items-center justify-center rounded-full bg-[#1c2428]/80 text-xs text-[#fffaf6]"
+                        className="absolute right-1 top-1 inline-flex size-5 items-center justify-center rounded-full bg-[#1c2428]/80 text-xs text-[#f5f8fc]"
                         onClick={() => setPhotos((cur) => cur.filter((x) => x.id !== p.id))}
                         aria-label="Fjern"
                       >
@@ -669,7 +669,7 @@ export function ChatPane({ lang, projectId }: { lang: Lang; projectId: string })
                     </li>
                   ))}
                   {files.map((f) => (
-                    <li key={f.id} className="flex size-16 items-center justify-center rounded-[20px] bg-[#fffaf6] px-1 text-center text-[10px] leading-tight text-[#1c1917]">
+                    <li key={f.id} className="flex size-16 items-center justify-center rounded-[20px] bg-[#f5f8fc] px-1 text-center text-[10px] leading-tight text-[#1c1917]">
                       {f.name}
                     </li>
                   ))}
@@ -679,7 +679,7 @@ export function ChatPane({ lang, projectId }: { lang: Lang; projectId: string })
             <div className="mx-auto flex w-full max-w-lg items-stretch overflow-hidden" style={{ borderRadius: 28 }}>
               <textarea
                 rows={4}
-                className="min-h-[6.5rem] min-w-0 flex-1 resize-none bg-[#fffaf6] px-4 py-3 text-base leading-snug text-[#1c1917] placeholder:text-[#9aa3a6]"
+                className="min-h-[6.5rem] min-w-0 flex-1 resize-none bg-[#f5f8fc] px-4 py-3 text-base leading-snug text-[#1c1917] placeholder:text-[#9aa3a6]"
                 placeholder={t(me.language, "chatReplyPh")}
                 value={text}
                 disabled={busy}
@@ -699,7 +699,7 @@ export function ChatPane({ lang, projectId }: { lang: Lang; projectId: string })
                 </svg>
               </button>
             </div>
-            <div className="mx-auto mt-2 flex w-full max-w-lg items-center justify-center overflow-hidden bg-[#fffaf6]" style={{ borderRadius: 28 }}>
+            <div className="mx-auto mt-2 flex w-full max-w-lg items-center justify-center overflow-hidden bg-[#f5f8fc]" style={{ borderRadius: 28 }}>
               <FilePick
                 label={t(lang, "camera")}
                 hideLabel
@@ -1038,7 +1038,7 @@ function ThreadBack({ onClick, label }: { onClick: () => void; label: string }) 
       aria-label={label}
       data-testid="back-arrow"
       onClick={onClick}
-      className="inline-flex min-h-11 shrink-0 items-center px-1 text-[15px] font-bold text-[#fffaf6]"
+      className="inline-flex min-h-11 shrink-0 items-center px-1 text-[15px] font-bold text-[#f5f8fc]"
     >
       {label}
     </button>
@@ -1051,7 +1051,7 @@ function TargetChip({ active, onClick, children, testId }: { active: boolean; on
       type="button"
       data-testid={testId}
       onClick={onClick}
-      className={`min-h-9 rounded-full px-3 text-xs font-medium ${active ? "bg-[#fffaf6] text-[#1c1917]" : "border border-[#fffaf6]/70 bg-transparent text-[#fffaf6]"}`}
+      className={`min-h-9 rounded-full px-3 text-xs font-medium ${active ? "bg-[#f5f8fc] text-[#1c1917]" : "border border-[#f5f8fc]/70 bg-transparent text-[#f5f8fc]"}`}
     >
       {children}
     </button>
@@ -1089,7 +1089,7 @@ function ChatBubble({
     <li className={`flex flex-col ${mine ? "items-end" : "items-start"}`}>
       <div
         className="chat-lap-paper max-w-[82%] px-3.5 py-2.5"
-        style={{ background: mine ? "#fffaf6" : "#fffaf6" }}
+        style={{ background: mine ? "#f5f8fc" : "#f5f8fc" }}
         onPointerDown={down}
         onPointerUp={up}
         onPointerCancel={up}
@@ -1135,7 +1135,7 @@ function ChatBubble({
           data-testid="chat-more"
           aria-label="Mere"
           onClick={onMore}
-          className="mt-1 inline-flex size-8 items-center justify-center rounded-full bg-[#fffaf6] text-[#1c1917]"
+          className="mt-1 inline-flex size-8 items-center justify-center rounded-full bg-[#f5f8fc] text-[#1c1917]"
         >
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden>
             <path d="M6 9l6 6 6-6" fill="none" stroke="#1c1917" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -1175,7 +1175,7 @@ function MsgActionSheet({
   return (
     <div className="fixed inset-0 z-[70] flex items-end bg-black/40" onClick={onClose} data-testid="chat-action-sheet">
       <div
-        className="w-full bg-[#fffaf6] px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3"
+        className="w-full bg-[#f5f8fc] px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3"
         style={{ borderRadius: "28px 28px 0 0" }}
         onClick={(e) => e.stopPropagation()}
         onPointerDown={down}
@@ -1239,7 +1239,7 @@ function ChatPdfSheet({
         </GhostButton>
       </div>
       <article className="mx-auto max-w-2xl bg-paper px-6 py-8 text-ink">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Zenko Danmark</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Tveco</p>
         <h1 className="font-display text-3xl text-navy">{t(lang, "chatTitle")}</h1>
         <p className="mt-1 text-sm text-muted">
           {copenhagenDate()} · {msgs.length}

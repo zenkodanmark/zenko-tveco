@@ -17,7 +17,7 @@ const HILLEROD_ITEMS: MailItem[] = [
   { id: "1a047d7cab3df274", from: "Hillerødsholm", subject: "Hillerødsholm Varsling", date: "28.08.2026", snippet: "Varsling til beboere for den kommende uge." },
   { id: "1a0445466b91330c", from: "Federico Nicolas Orlandi", subject: "The drawings of the hollow facade: Block A", date: "27.08.2026", snippet: "Tegninger hul facade, blok A." },
   { id: "1a037e76c275ff5d", from: "Ole Jepsen", subject: "Hillerødsholm - Byggemødereferat nr. 14", date: "25.08.2026", snippet: "RETTELSE: næste byggemøde 26. aug. kl. 09.30." },
-  { id: "1a037342a9f53b05", from: "Zenko Danmark", subject: "Fakturanr. 264 - 01.08.26", date: "25.08.2026", snippet: "Uafklaret krav 6.000 kr. krediteres til enighed." },
+  { id: "1a037342a9f53b05", from: "Tveco", subject: "Fakturanr. 264 - 01.08.26", date: "25.08.2026", snippet: "Uafklaret krav 6.000 kr. krediteres til enighed." },
   { id: "1a032df75bee9d2f", from: "Mads Jensen", subject: "Hillerødsholm - Faktura 262 krediteres.", date: "24.08.2026", snippet: "Husk kreditnota på faktura 262. Ny faktura jf. Lars' aftaleseddel." },
   { id: "1a023c6a20c6f69e", from: "Ole Jepsen", subject: "Hillerødsholm - sikkerhedsmødereferat nr. 8", date: "21.08.2026", snippet: "Afholdt 19. aug. Ingen bilag. Næste 2. sep." },
   { id: "1a019fadcaa1660d", from: "Lars Ingtrup Kralund", subject: "Hillerødsholm - Ang. dagens økonomimøde samt tilkøb af option.", date: "19.08.2026", snippet: "AS 2 og 3 til underskrift. Administration 6.000 kr. afvist." },
@@ -71,7 +71,7 @@ export function mailQueryFor(projectId: string, name: string) {
   if (projectId === "job-solbakkegaard" || /solbakke/i.test(name)) return `(Solbakkegård OR Solbakkegaard OR "Vester Snogbæk") ${month}`;
   const terms = sagSearchTerms(name);
   if (!terms.length) {
-    const clean = name.replace(/"/g, "").trim() || "Zenko";
+    const clean = name.replace(/"/g, "").trim() || "Tveco";
     return `"${clean}" ${month}`;
   }
   const or = terms.map((t) => (/\s/.test(t) ? `"${t.replace(/"/g, "")}"` : t)).join(" OR ");

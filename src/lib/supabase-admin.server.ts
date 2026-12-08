@@ -1,3 +1,4 @@
+import { CLOUD_ON } from "./firm";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { readFileSync } from "node:fs";
 import { env } from "./env.server";
@@ -38,6 +39,7 @@ export function tablesMissing(err?: { code?: string; message?: string } | null) 
 }
 
 export async function sbUpsert(table: string, rows: Record<string, unknown> | Record<string, unknown>[]) {
+  if (!CLOUD_ON) return { ok: false as const, error: "skyen er slået fra" };
   const list = Array.isArray(rows) ? rows : [rows];
   if (!list.length) return { ok: true as const, error: "" };
   const { error } = await sbAdmin().from(table).upsert(list);
@@ -46,12 +48,14 @@ export async function sbUpsert(table: string, rows: Record<string, unknown> | Re
 }
 
 export async function sbSelect<T = Record<string, unknown>>(table: string, limit = 500) {
+  if (!CLOUD_ON) return { ok: true as const, rows: [] as T[], error: "", missing: false };
   const { data, error } = await sbAdmin().from(table).select("*").limit(limit);
   if (error) return { ok: false as const, rows: [] as T[], error: error.message, missing: tablesMissing(error) };
   return { ok: true as const, rows: (data ?? []) as T[], error: "", missing: false };
 }
 
 export async function sbUpload(path: string, body: string | Uint8Array, mime: string) {
+  if (!CLOUD_ON) return { ok: false as const, url: "", error: "Tveco gemmer ikke filer i Tveco-skyen" };
   const clean = path.replace(/^\/+/, "");
   const payload = typeof body === "string" ? Buffer.from(body) : Buffer.from(body);
   const { error } = await sbAdmin().storage.from(SB_BUCKET).upload(clean, payload, {

@@ -13,7 +13,7 @@ const ansat: MaThreadMsg = {
   at: "2026-09-06T08:00:00.000Z",
 };
 
-test("trælast ser dansk og Zenko, ikke ansat", () => {
+test("trælast ser dansk og Tveco, ikke ansat", () => {
   const pub = toSupplierThread(ansat);
   assert.equal(pub.from, "mester");
   assert.equal(pub.text, "Hvor er pallen?");

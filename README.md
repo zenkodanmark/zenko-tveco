@@ -1,7 +1,7 @@
-# Zenko Tveco
+# Tveco
 
-Tom kopi af Zenko-appen til firmaet Tveco (bygning og marine).
-Samme databasefelter. Ingen sager, rapporter eller andre personer.
+Tom app til firmaet Tveco (bygning og marine).
+Samme felter. Ingen sager, rapporter eller andre personer.
 
 Admins:
 
@@ -9,4 +9,4 @@ Admins:
 - Emilia — pinkode 2580
 
 Andre personer oprettes i appen.
-Kopien henter ikke Zenko-rækker fra skyen.
+Appen henter ingen sager fra skyen.

@@ -48,7 +48,7 @@ export function makeDemoPhoto(opts: {
   ctx.fillRect(0, h - 152, w, 6);
   ctx.fillStyle = "#f7f1ea";
   ctx.font = "600 28px 'Barlow Condensed', sans-serif";
-  ctx.fillText("ZENKO PLADS  ·  KS", 28, h - 112);
+  ctx.fillText("TVECO  ·  KS", 28, h - 112);
   ctx.font = "600 36px 'Barlow Condensed', sans-serif";
   const point = findControlPoint(opts.point);
   ctx.fillText(`${opts.point}  ${point?.title ?? ""}`, 28, h - 72);
@@ -81,7 +81,7 @@ export async function stampFile(
   ctx.fillRect(0, h - 90, w, 4);
   ctx.fillStyle = "#f7f1ea";
   ctx.font = "600 20px 'Barlow Condensed', sans-serif";
-  ctx.fillText("ZENKO PLADS  ·  KS", 16, h - 54);
+  ctx.fillText("TVECO  ·  KS", 16, h - 54);
   ctx.font = "500 13px 'Source Sans 3', sans-serif";
   ctx.fillText(`${opts.gpsLabel} · ${opts.name}`, 16, h - 32);
   if (opts.coords) ctx.fillText(opts.coords, 16, h - 12);

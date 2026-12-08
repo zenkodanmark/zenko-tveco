@@ -811,7 +811,7 @@ export function SagTodoList({ site }: { site: SagSite | null }) {
   return (
     <main className="min-h-dvh bg-sand pb-24" data-testid="ledelse-todo-page">
       <header className="bg-navy px-6 pb-4 pt-[max(0.75rem,env(safe-area-inset-top))] text-sand">
-        <p className="text-xs font-semibold tracking-[0.18em] uppercase">Zenko Danmark</p>
+        <p className="text-xs font-semibold tracking-[0.18em] uppercase">Tveco</p>
         <p className="mt-1 text-xs tracking-wide text-sand/70">Byggeledelse</p>
       </header>
       <div className="mx-auto max-w-4xl space-y-5 px-6 pt-5 pb-10">
@@ -946,7 +946,7 @@ export function SagSamling({ site, numbers }: { site: SagSite | null; numbers: s
         {pdfErr ? <span className="text-sm text-brick">{pdfErr}</span> : null}
       </div>
       <article className="as-samling-cover" data-testid="as-samling-cover">
-        <p className="text-sm font-semibold text-brick">ZENKO · AS-samling</p>
+        <p className="text-sm font-semibold text-brick">TVECO · AS-samling</p>
         <h1 className="mt-1 font-display text-4xl leading-none text-navy">{job.name}</h1>
         <div className="mt-4 space-y-1 text-base">
           <p>

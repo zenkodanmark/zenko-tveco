@@ -39,7 +39,7 @@ export function TfSharePage({ token }: { token: string }) {
       <header className="border-b border-line bg-paper px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
         <div className="mx-auto flex max-w-[210mm] items-center gap-3">
           <BrickMark className="size-8" />
-          <p className="font-display text-xl font-semibold tracking-[0.18em] text-navy">ZENKO DANMARK</p>
+          <p className="font-display text-xl font-semibold tracking-[0.18em] text-navy">TVECO</p>
         </div>
       </header>
       <div className="mx-auto max-w-[210mm] px-3 py-6">
@@ -47,7 +47,7 @@ export function TfSharePage({ token }: { token: string }) {
         {missing ? (
           <div className="rounded-[20px] bg-paper px-5 py-8 shadow-card">
             <h1 className="font-display text-3xl text-navy">Rapporten findes ikke</h1>
-            <p className="mt-2 text-sm leading-relaxed text-muted">Linket er ugyldigt eller udløbet. Bed Zenko sende et nyt link til den tekniske forespørgsel.</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">Linket er ugyldigt eller udløbet. Bed Tveco sende et nyt link til den tekniske forespørgsel.</p>
           </div>
         ) : null}
         {share ? <TfShareView share={share} onAnswered={setShare} /> : null}
@@ -90,7 +90,7 @@ function TfShareView({ share, onAnswered }: { share: TfShareRecord; onAnswered: 
       <div className="flex items-start justify-between gap-4">
         <h1 className="text-3xl font-bold">Teknisk Forespørgsel</h1>
         <div className="text-right text-sm">
-          <div className="font-bold">ZENKO DANMARK</div>
+          <div className="font-bold">TVECO</div>
           <div className="text-gray-700">CVR: {FIRM_CVR}</div>
           <div className="text-gray-700">{FIRM_MAIL}</div>
         </div>

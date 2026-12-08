@@ -32,7 +32,7 @@ export function loadAssist(key: string): AssistMsg[] {
   if (hit) return hit;
   if (typeof window === "undefined") return [];
   try {
-    const raw = window.localStorage.getItem(`zenko-talk-${key}`);
+    const raw = window.localStorage.getItem(`tveco-talk-${key}`);
     if (!raw) return [];
     const parsed = JSON.parse(raw) as TalkSave;
     if (Array.isArray(parsed.log)) {
@@ -69,7 +69,7 @@ export function saveTalk(key: string, state: TalkSave) {
   mem.set(key, next.log);
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(`zenko-talk-${key}`, JSON.stringify(next));
+    window.localStorage.setItem(`tveco-talk-${key}`, JSON.stringify(next));
   } catch {
     /* quota */
   }

@@ -37,7 +37,7 @@ export function BoardPane({ lang }: { lang: Lang }) {
       .logs.slice(0, 80)
       .map((l) => `${l.at} ${l.kind} ${l.text}`)
       .join("\n");
-    void ensureAdminLog({ data: { text: dump || "Zenko Plads log.", date: copenhagenDate() } }).then((r) => {
+    void ensureAdminLog({ data: { text: dump || "Tveco log.", date: copenhagenDate() } }).then((r) => {
       if (r.ok && r.folderId) useYard.getState().setAdminFolder(r.folderId);
     });
   }, []);

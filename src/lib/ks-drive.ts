@@ -284,30 +284,7 @@ export function photoFromDriveFile(opts: {
 }
 
 export function seedDrivePhotos(): KsPhoto[] {
-  const projectId = "job-hillerodsholm";
-  const projectName = "Hillerødsholm";
-  const known = Object.values(KNOWN_KS).map((k) =>
-    photoFromDriveFile({
-      fileId: k.fileId,
-      name: k.name,
-      projectId,
-      projectName,
-      takenAt: k.takenAt,
-    }),
-  );
-  const grok = GROK_KS_SEED.map((g) => ({
-    ...photoFromDriveFile({ fileId: g.fileId, name: g.name, projectId, projectName, takenAt: g.takenAt }),
-    dataUrl: g.dataUrl,
-    point: "5.5",
-    floor: g.name.includes("1sal") ? "1. sal" : "1. sal",
-    room: "Altan",
-    employeeName: "Grok",
-    deviceLabel: "KS-Grok",
-    recognitionLabel: "KS-Grok 5.5 Filtsning af altaner og murede vanger",
-    recognitionNote: "Filset puds på murede altan-vanger, 1. sal. Gemt af Grok i 02 KS.",
-    recognized: "plan" as const,
-  }));
-  return [...grok, ...known];
+  return [];
 }
 
 export const GROK_KS_SEED: { fileId: string; name: string; dataUrl: string; takenAt: string }[] = [

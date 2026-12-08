@@ -396,7 +396,7 @@ export function bundledSagInputs() {
 export function asPdfFilename(job: SagJobMeta, iso = new Date().toISOString()) {
   const day = iso.slice(0, 10);
   const sag = slugFromName(job.name).replace(/-/g, "") || "sag";
-  return `Zenko_AS_${sag}_${day}.pdf`;
+  return `Tveco_AS_${sag}_${day}.pdf`;
 }
 
 export function sumAsPrices(rows: Pick<SagAsView, "price">[]) {

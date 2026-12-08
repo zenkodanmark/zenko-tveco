@@ -1,7 +1,7 @@
 import { isMasterRole } from "./seed.ts";
 import type { Lang, MaThreadMsg, Role } from "./types.ts";
 
-/** Supplier page always gets Danish. Ansat posts are shown as Zenko. Extra fields stay for Drive. */
+/** Supplier page always gets Danish. Ansat posts are shown as Tveco. Extra fields stay for Drive. */
 export function toSupplierThread(m: MaThreadMsg): MaThreadMsg {
   return {
     ...m,

@@ -63,8 +63,8 @@ export function AsBlanket({
           {title ? <p className="mt-1 text-lg text-gray-700">{title}</p> : null}
         </div>
         <div className="text-right text-sm">
-          <img src="/zenko-logo.svg" alt="ZENKO DANMARK" className="mb-2 ml-auto h-16 w-16 object-contain" />
-          <div className="font-bold">ZENKO DANMARK</div>
+          <img src="/tveco-logo.svg" alt="TVECO" className="mb-2 ml-auto h-16 w-16 object-contain" />
+          <div className="font-bold">TVECO</div>
           <div className="text-gray-700">CVR: {FIRM_CVR}</div>
           <div className="text-gray-700">{FIRM_MAIL}</div>
         </div>

@@ -13,7 +13,7 @@ export function kundeHead(title: string, description: string) {
       { title },
       { name: "robots", content: "noindex" },
       { name: "description", content: description },
-      { name: "theme-color", content: "#F4F1EC" },
+      { name: "theme-color", content: "#eef3fa" },
     ],
     links: [KUNDE_FONT],
   };
@@ -30,7 +30,7 @@ export function KundeShell({ job, hero = false, children }: { job?: KundeJobMeta
       </div>
       <div className="lg:ml-[18vw]">
         <div className={`mx-auto max-w-[42rem] px-6 pb-24 sm:px-10 ${hero ? "py-10 sm:py-16" : "pt-8 pb-24 sm:pt-12"}`}>
-          <p className="text-[0.7rem] font-medium tracking-[0.28em] text-kunde-ink">ZENKO DANMARK</p>
+          <p className="text-[0.7rem] font-medium tracking-[0.28em] text-kunde-ink">TVECO</p>
           {hero && job ? (
             <p className="mt-10 font-kunde text-[clamp(2.4rem,7vw,4.4rem)] leading-[1.05] font-light tracking-[-0.03em] text-kunde-ink">
               {job.name}

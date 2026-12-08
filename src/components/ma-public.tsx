@@ -32,7 +32,7 @@ export function maHead(title: string, description: string) {
       { title },
       { name: "robots", content: "noindex" },
       { name: "description", content: description },
-      { name: "theme-color", content: "#fffaf6" },
+      { name: "theme-color", content: "#f5f8fc" },
     ],
     links: [MA_FONT],
   };
@@ -42,7 +42,7 @@ export function MaShell({ children }: { children: ReactNode }) {
   return (
     <main className="ma-a">
       <div className="mx-auto max-w-[42rem] px-6 py-10 pb-24 sm:px-10 sm:py-16">
-        <p className="text-[0.7rem] font-medium tracking-[0.28em] text-[#1c1917]">ZENKO DANMARK</p>
+        <p className="text-[0.7rem] font-medium tracking-[0.28em] text-[#1c1917]">TVECO</p>
         {children}
       </div>
     </main>
@@ -247,7 +247,7 @@ export function MaHome({ slug, nr }: { slug: string; nr: string }) {
               aria-pressed={l.checked}
               onClick={() => void hak(l.n, i)}
             >
-              <span className={`flex size-11 items-center justify-center rounded-[8px] border-2 border-[#1c2428] ${l.checked ? "bg-[#c45c3e] text-[#fffaf6]" : "bg-[#fffaf6]"}`}>
+              <span className={`flex size-11 items-center justify-center rounded-[8px] border-2 border-[#1c2428] ${l.checked ? "bg-[#c45c3e] text-[#f5f8fc]" : "bg-[#f5f8fc]"}`}>
                 {l.checked ? "✓" : ""}
               </span>
             </button>
@@ -291,7 +291,7 @@ export function MaHome({ slug, nr }: { slug: string; nr: string }) {
             {thread.map((m, i) => (
               <li key={`${m.at}-${i}`}>
                 <p className="text-[11px] text-[#9aa3a6]">
-                  {m.from === "leverandor" ? "Leverandør" : m.name || "Zenko"} · {maDateShort(m.at)}
+                  {m.from === "leverandor" ? "Leverandør" : m.name || "Tveco"} · {maDateShort(m.at)}
                 </p>
                 <p className="text-sm whitespace-pre-wrap">{m.text}</p>
               </li>
@@ -299,13 +299,13 @@ export function MaHome({ slug, nr }: { slug: string; nr: string }) {
           </ul>
           <div className="mt-3 flex items-end gap-2">
             <textarea
-              className="min-h-[4.5rem] flex-1 rounded-[16px] border border-[#1c2428] bg-[#fffaf6] px-3 py-2 text-base text-[#1c1917]"
+              className="min-h-[4.5rem] flex-1 rounded-[16px] border border-[#1c2428] bg-[#f5f8fc] px-3 py-2 text-base text-[#1c1917]"
               placeholder="Skriv…"
               value={text}
               onChange={(e) => setText(e.target.value)}
             />
             <button type="button" className="flex size-12 shrink-0 items-center justify-center rounded-[12px] bg-[#c45c3e]" onClick={() => void sendThread()} aria-label="Send">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fffaf6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f5f8fc" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="M22 2 11 13" />
                 <path d="M22 2 15 22 11 13 2 9z" />
               </svg>

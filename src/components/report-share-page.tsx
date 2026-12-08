@@ -115,7 +115,7 @@ export function ReportSharePage({ kind, number }: { kind: ShareKind; number: str
       <header className="no-print border-b border-line bg-paper px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
         <div className="mx-auto flex max-w-[210mm] items-center gap-3">
           <BrickMark className="size-8" />
-          <p className="font-display text-xl font-semibold tracking-[0.18em] text-navy">ZENKO DANMARK</p>
+          <p className="font-display text-xl font-semibold tracking-[0.18em] text-navy">TVECO</p>
         </div>
       </header>
       <div className="mx-auto max-w-[210mm] px-3 py-6">
@@ -123,7 +123,7 @@ export function ReportSharePage({ kind, number }: { kind: ShareKind; number: str
         {missing ? (
           <div className="rounded-[20px] bg-paper px-5 py-8 shadow-card">
             <h1 className="font-display text-3xl text-navy">Rapporten findes ikke</h1>
-            <p className="mt-2 text-sm leading-relaxed text-muted">Linket er ugyldigt, eller rapporten er ikke udgivet endnu. Bed Zenko sende et nyt link.</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">Linket er ugyldigt, eller rapporten er ikke udgivet endnu. Bed Tveco sende et nyt link.</p>
           </div>
         ) : null}
         {share && (share.kind === "as" || share.kind === "tb") ? (
@@ -161,8 +161,8 @@ function ShareView({ share, onAnswered }: { share: ReportShareRecord; onAnswered
           {share.title ? <p className="mt-1 text-lg text-gray-700">{share.title}</p> : null}
         </div>
         <div className="text-right text-sm">
-          <img src="/zenko-logo.svg" alt="ZENKO DANMARK" className="mb-2 ml-auto h-16 w-16 object-contain" />
-          <div className="font-bold">ZENKO DANMARK</div>
+          <img src="/tveco-logo.svg" alt="TVECO" className="mb-2 ml-auto h-16 w-16 object-contain" />
+          <div className="font-bold">TVECO</div>
           <div className="text-gray-700">CVR: {FIRM_CVR}</div>
           <div className="text-gray-700">{FIRM_MAIL}</div>
         </div>

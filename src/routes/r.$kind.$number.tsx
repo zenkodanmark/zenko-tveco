@@ -10,8 +10,8 @@ export const Route = createFileRoute("/r/$kind/$number")({
   },
   head: ({ params }) =>
     publicHead(
-      `${isShareKind(params.kind) ? shareKindLabel(params.kind) : "Rapport"} ${params.number} · Zenko`,
-      "Rapport fra Zenko Danmark. Kun rapporten — ingen login.",
+      `${isShareKind(params.kind) ? shareKindLabel(params.kind) : "Rapport"} ${params.number} · Tveco`,
+      "Rapport fra Tveco. Kun rapporten — ingen login.",
     ),
   component: function ReportShareRoute() {
     const { kind, number } = Route.useParams();

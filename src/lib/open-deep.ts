@@ -11,7 +11,7 @@ export function useDeepOpen(setTab: (id: string) => void, master: boolean) {
       const job = q.get("job");
       if (job) {
         try {
-          window.sessionStorage.setItem("zenko-open-job", job);
+          window.sessionStorage.setItem("tveco-open-job", job);
         } catch {
           /* */
         }

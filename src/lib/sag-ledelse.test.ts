@@ -165,7 +165,7 @@ test("tomme sagsfelter vises ikke, PDF-navn og sum", () => {
   const tot = sumAsPrices(six);
   assert.equal(tot.missing, 0);
   assert.ok(tot.sum > 38825);
-  assert.equal(asPdfFilename(site.job, "2026-09-05T08:00:00.000Z"), "Zenko_AS_hilleroedsholm_2026-09-05.pdf");
+  assert.equal(asPdfFilename(site.job, "2026-09-05T08:00:00.000Z"), "Tveco_AS_hilleroedsholm_2026-09-05.pdf");
 });
 
 test("Kærhuset har sagsside-slug og ingen opdigtede AS", () => {

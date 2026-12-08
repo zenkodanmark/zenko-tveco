@@ -41,7 +41,7 @@ export function optQuery(v: unknown) {
   return s || undefined;
 }
 
-export function publicHead(title: string, description: string, theme = "#F4F1EC") {
+export function publicHead(title: string, description: string, theme = "#eef3fa") {
   return {
     meta: [
       { title },

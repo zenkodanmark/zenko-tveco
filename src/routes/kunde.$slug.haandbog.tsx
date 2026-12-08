@@ -9,7 +9,7 @@ export const Route = createFileRoute("/kunde/$slug/haandbog")({
   beforeLoad: ({ params }) => {
     if (!isKundeSlug(params.slug)) throw notFound();
   },
-  head: ({ params }) => kundeHead(`Håndbog · ${params.slug} · Zenko`, "Kvalitetssikringshåndbog fra Zenko Danmark."),
+  head: ({ params }) => kundeHead(`Håndbog · ${params.slug} · Tveco`, "Kvalitetssikringshåndbog fra Tveco."),
   component: () => (
     <Suspense fallback={null}>
       <Inner />

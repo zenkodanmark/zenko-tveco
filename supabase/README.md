@@ -1,4 +1,4 @@
-# Supabase — Zenko Plads
+# Supabase — Tveco
 
 Kør **`schema.sql`** i Dashboard → SQL Editor (hele filen, én gang).
 

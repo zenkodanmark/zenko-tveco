@@ -126,7 +126,7 @@ function extractProduct(line: string, keyword: string) {
   if (keyword === "stillads" && /stillads|HAKI/i.test(line)) {
     return {
       name: "Stillads (HAKI)",
-      spec: "Leveres og flyttes af HAKI. Zenko rører ikke fodplader.",
+      spec: "Leveres og flyttes af HAKI. Tveco rører ikke fodplader.",
     };
   }
   if (keyword === "mørtel") {

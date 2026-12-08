@@ -156,7 +156,7 @@ function section(pen: Pen, label: string, body: string) {
 
 function drawCover(pen: Pen, input: SamlingPdfInput) {
   blank(pen);
-  text(pen, "ZENKO · AS-samling", MARGIN, pen.y - 14, 12, pen.bold);
+  text(pen, "TVECO · AS-samling", MARGIN, pen.y - 14, 12, pen.bold);
   pen.y -= 22;
   const nameLines = wrap(pen.bold, input.jobName || "Sag", 18, INNER);
   lines(pen, nameLines, 18, pen.bold, 2);

@@ -1,4 +1,4 @@
-/* Zenko Plads — Web Push only. No fetch cache. */
+/* Tveco — Web Push only. No fetch cache. */
 self.addEventListener("install", (event) => {
   event.waitUntil(self.skipWaiting());
 });
@@ -8,7 +8,7 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("push", (event) => {
-  let data = { title: "Zenko Plads", body: "", url: "/", tag: "zenko" };
+  let data = { title: "Tveco", body: "", url: "/", tag: "tveco" };
   try {
     if (event.data) data = { ...data, ...event.data.json() };
   } catch {
@@ -19,10 +19,10 @@ self.addEventListener("push", (event) => {
     }
   }
   event.waitUntil(
-    self.registration.showNotification(data.title || "Zenko Plads", {
+    self.registration.showNotification(data.title || "Tveco", {
       body: data.body || "",
       data: { url: data.url || "/" },
-      tag: data.tag || data.kind || "zenko",
+      tag: data.tag || data.kind || "tveco",
       icon: "/icons/icon-512.png",
       badge: "/icons/apple-touch-icon.png",
     }),

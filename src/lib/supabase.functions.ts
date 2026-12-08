@@ -39,6 +39,7 @@ import type {
   Tf,
   Todo,
 } from "./types";
+import { CLOUD_ON } from "./firm";
 
 function take<T>(rows: unknown, n: number): T[] {
   return Array.isArray(rows) ? (rows as T[]).slice(0, n) : [];
@@ -72,6 +73,7 @@ async function chunked(table: string, rows: Record<string, unknown>[]) {
 export const pushYardState = createServerFn({ method: "POST" })
   .validator((input: { json: string }) => input)
   .handler(async ({ data }) => {
+    if (!CLOUD_ON) return { ok: false as const, error: "skyen er slået fra" };
     if (!sbSecret()) return { ok: false as const, error: "Supabase-secret mangler på serveren" };
     let parsed: Record<string, unknown>;
     try {
@@ -126,6 +128,7 @@ export const pushYardState = createServerFn({ method: "POST" })
 export const saveYardRow = createServerFn({ method: "POST" })
   .validator((input: { table: string; id: string; payload: unknown }) => input)
   .handler(async ({ data }) => {
+    if (!CLOUD_ON) return { ok: false as const, url: "", error: "skyen er slået fra" };
     const table = data.table.replace(/[^a-z0-9_]/gi, "");
     if (!table) return { ok: false as const, url: "", error: "Ugyldig tabel" };
     const payload = data.payload && typeof data.payload === "object" ? (data.payload as Record<string, unknown>) : { id: data.id };
@@ -136,6 +139,7 @@ export const saveYardRow = createServerFn({ method: "POST" })
 export const uploadPladsFile = createServerFn({ method: "POST" })
   .validator((input: { path: string; contentBase64: string; mimeType?: string; projectId?: string; kind?: string; name?: string }) => input)
   .handler(async ({ data }) => {
+    if (!CLOUD_ON) return { ok: false as const, url: "", fileId: "", error: "skyen er slået fra" };
     const path = String(data.path || "").replace(/^\/+/, "").replace(/\.\./g, "");
     if (!path) return { ok: false as const, url: "", fileId: "", error: "Mangler sti" };
     const mime = data.mimeType || "application/octet-stream";

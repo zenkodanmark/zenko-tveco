@@ -1,5 +1,6 @@
 import { pushYardState, saveYardRow, uploadPladsFile } from "./supabase.functions";
 import { supabase } from "./supabase";
+import { CLOUD_ON } from "./firm";
 import {
   assignmentFromRow,
   empFromRow,
@@ -8,6 +9,7 @@ import {
 import type { Assignment, Employee, Project } from "./types";
 
 export async function pullYardState(): Promise<Record<string, unknown> | null> {
+  if (!CLOUD_ON) return null;
   try {
     const sb = supabase();
     const [employees, projects, assignments] = await Promise.all([
@@ -27,6 +29,7 @@ export async function pullYardState(): Promise<Record<string, unknown> | null> {
 }
 
 export async function publishYardState(json: string) {
+  if (!CLOUD_ON) return { ok: false as const, error: "skyen er slået fra" };
   try {
     return await pushYardState({ data: { json } });
   } catch {
@@ -35,6 +38,7 @@ export async function publishYardState(json: string) {
 }
 
 export async function publishYardRow(table: string, id: string, payload: unknown) {
+  if (!CLOUD_ON) return { ok: false as const, error: "skyen er slået fra" };
   try {
     return await saveYardRow({ data: { table, id, payload } });
   } catch {
@@ -43,5 +47,6 @@ export async function publishYardRow(table: string, id: string, payload: unknown
 }
 
 export async function publishPladsFile(path: string, contentBase64: string, mimeType?: string) {
+  if (!CLOUD_ON) return { ok: false as const, url: "", fileId: "", error: "skyen er slået fra" };
   return uploadPladsFile({ data: { path, contentBase64, mimeType } });
 }

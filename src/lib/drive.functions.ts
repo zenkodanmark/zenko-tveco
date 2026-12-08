@@ -257,7 +257,7 @@ async function grokFromFiles(query, files, history) {
   const packed = files.map((f) => `### ${f.name}\n${f.text.slice(0, 9000)}`).join("\n\n").slice(0, 16000);
   if (packed.length < 80) return null;
   return grokChat({
-    system: "Du er Zenko Danmarks udbuds-bot for murermester Ole. Du har læst 01 Udbudsmateriale på Google Drive. Svar på dansk, konkret og hjælpsom — som en der har papirerne foran sig. Citér filnavn og punktnummer (fx 10.02.02). Giv materialer, mængder, krav og undtagelser. Hvis mester følger op, husk samtalen. Hvis det ikke står i uddraget, sig det ærligt og peg på hvilken fil der ellers bør åbnes. Ingen indledning, ingen markdown-overskrifter.",
+    system: "Du er Tvecos udbuds-bot for murermester Ole. Du har læst 01 Udbudsmateriale på Google Drive. Svar på dansk, konkret og hjælpsom — som en der har papirerne foran sig. Citér filnavn og punktnummer (fx 10.02.02). Giv materialer, mængder, krav og undtagelser. Hvis mester følger op, husk samtalen. Hvis det ikke står i uddraget, sig det ærligt og peg på hvilken fil der ellers bør åbnes. Ingen indledning, ingen markdown-overskrifter.",
     user: `Spørgsmål: ${query.slice(0, 600)}\n\nUdbud:\n${packed}`,
     history,
     maxTokens: 700,
@@ -509,7 +509,7 @@ export const snapshotYardToAdmin = createServerFn({ method: "POST" }).validator(
     loginRequired: listed.loginRequired
   };
   const wrote = await race(callTool("google_drive_create_file", {
-    name: `zenko-live-${data.at.slice(0, 13).replace("T", "_")}.json`,
+    name: `tveco-live-${data.at.slice(0, 13).replace("T", "_")}.json`,
     parent_id: folderId,
     mimeType: "application/json",
     content: data.json.slice(0, 450000)
@@ -825,7 +825,7 @@ export const placeFieldInSlot = createServerFn({ method: "POST" }).validator((in
     parent_id: folderId,
     mimeType: "text/plain",
     content: [
-      "ZENKO PLADS — feltfil til rapport",
+      "TVECO — feltfil til rapport",
       `Type: ${label}`,
       `Sag: ${data.projectId}`,
       `Ansat: ${data.employeeName}`,
@@ -921,7 +921,7 @@ export const writeKsReportSidecar = createServerFn({ method: "POST" }).validator
   };
   const { callTool } = await import("@/lib/app-data/client.server");
   const body = [
-    "ZENKO PLADS — KS-rapport",
+    "TVECO — KS-rapport",
     `Nr: ${data.number}`,
     `Punkt: ${data.point} ${data.title}`,
     `Sag: ${data.projectId}`,
@@ -1408,7 +1408,7 @@ export const askMasterDesk = createServerFn({ method: "POST" }).validator((input
   const local = answerDocs(query, data.projectId);
   const packed = extracted.map((f) => `### ${f.name}\n${f.text.slice(0, 6000)}`).join("\n\n").slice(0, 14000);
   const grok = await grokChatWeb({
-    system: `Du er mester-bot for Zenko Danmark på sagen ${data.projectName}.
+    system: `Du er mester-bot for Tveco på sagen ${data.projectName}.
 Du må kigge i ALLE mapper på Google Drive (udbud, byggemøder, KS, ekstra arbejde, TF) og på internettet.
 Du må tale om priser, aftalesedler, LIN, faktura og interne aftaler — det er mester.
 Svar på dansk, konkret, citér filnavn når du bruger Drive. Hvis du søger på nettet, sig kilden kort.

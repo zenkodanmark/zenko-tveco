@@ -100,7 +100,7 @@ export function MaterialBoard({ lang, projectId }: { lang: Lang; projectId?: str
                       ) : null}
                       <button
                         type="button"
-                        className={`flex size-11 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${done ? "bg-[#2f7d4a] text-white" : "bg-[#c45c3e] text-[#fffaf6]"}`}
+                        className={`flex size-11 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${done ? "bg-[#2f7d4a] text-white" : "bg-[#c45c3e] text-[#f5f8fc]"}`}
                         onClick={() => setOpenBlanket({ slug, nr })}
                       >
                         {done ? t(lang, "maOk") : t(lang, "maOpen")}
@@ -121,8 +121,8 @@ export function MaterialBoard({ lang, projectId }: { lang: Lang; projectId?: str
       {need ? <OrderSheet lang={lang} need={need} onClose={() => setOpenNeed(null)} /> : null}
       {order && !need ? <OrderView lang={lang} order={order} onClose={() => setOpenOrder(null)} /> : null}
       {openBlanket ? (
-        <div className="fixed inset-0 z-[80] overflow-y-auto bg-[#fffaf6]">
-          <div className="sticky top-0 z-10 flex justify-end bg-[#fffaf6] px-3 py-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
+        <div className="fixed inset-0 z-[80] overflow-y-auto bg-[#f5f8fc]">
+          <div className="sticky top-0 z-10 flex justify-end bg-[#f5f8fc] px-3 py-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
             <CloseX onClick={() => setOpenBlanket(null)} label={t(lang, "close")} />
           </div>
           <MaHome slug={openBlanket.slug} nr={openBlanket.nr} />
@@ -140,8 +140,8 @@ export function OpenMaSheet({ lang }: { lang: Lang }) {
   const slug = slugForProject(job);
   const nr = maNrFromNumber(order.number) || order.number;
   return (
-    <div className="fixed inset-0 z-[80] overflow-y-auto bg-[#fffaf6]">
-      <div className="sticky top-0 z-10 flex justify-end bg-[#fffaf6] px-3 py-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
+    <div className="fixed inset-0 z-[80] overflow-y-auto bg-[#f5f8fc]">
+      <div className="sticky top-0 z-10 flex justify-end bg-[#f5f8fc] px-3 py-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
         <CloseX onClick={() => useYard.getState().setOpenMa(null)} label={t(lang, "close")} />
       </div>
       <MaHome slug={slug} nr={nr} />
@@ -920,7 +920,7 @@ function OrderView({ lang, order, onClose }: { lang: Lang; order: MaterialOrder;
           {(live.thread ?? []).map((m, i) => (
             <li key={`${m.at}-${i}`} className="rounded-xl bg-paper px-3 py-2 text-sm shadow-card">
               <p className="text-[11px] uppercase tracking-wide text-muted">
-                {m.from === "leverandor" ? "Leverandør" : m.name || "Zenko"}
+                {m.from === "leverandor" ? "Leverandør" : m.name || "Tveco"}
               </p>
               {master ? (
                 <UserText original={maThreadOriginal(m)} translations={m.translations} lang="da" role={me?.role} className="mt-0.5 whitespace-pre-wrap" />
