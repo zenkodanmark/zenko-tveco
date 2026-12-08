@@ -541,7 +541,7 @@ export function TodoDoc({ td, lang }: { td: Todo; lang: Lang }) {
           </h1>
         </div>
         <div className="text-right text-sm">
-          <img src="/tveco-logo.svg" alt="TVECO" className="mb-2 ml-auto h-16 w-16 object-contain" />
+          <img src="/tveco-logo.png" alt="TVECO" className="mb-2 ml-auto h-16 w-16 object-contain" />
           <div className="font-bold">{FIRM}</div>
           <div className="text-muted">CVR {FIRM_CVR}</div>
         </div>

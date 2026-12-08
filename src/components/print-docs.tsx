@@ -652,7 +652,7 @@ function A4({ children, white }: { children: ReactNode; white?: boolean }) {
 }
 
 function LogoMark() {
-  return <img src="/tveco-logo.svg" alt="TVECO" className="mb-2 ml-auto h-16 w-16 object-contain" />;
+  return <img src="/tveco-logo.png" alt="TVECO" className="mb-2 ml-auto h-16 w-16 object-contain" />;
 }
 
 function FirmBlock({ align = "right" }: { align?: "right" | "left" }) {
@@ -1040,7 +1040,7 @@ export function KsDoc({ report, photos }: { report: KsReport; photos: KsPhoto[] 
         <h1 className="font-display text-5xl font-semibold tracking-tight">Proceskontrol</h1>
         <div className="text-right">
           <p className="text-lg text-gray-800">Nr. {report.number}</p>
-          <img src="/tveco-logo.svg" alt="TVECO" className="ml-auto mt-2 h-16 w-16 object-contain" />
+          <img src="/tveco-logo.png" alt="TVECO" className="ml-auto mt-2 h-16 w-16 object-contain" />
         </div>
       </div>
 

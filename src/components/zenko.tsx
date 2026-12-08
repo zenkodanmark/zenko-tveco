@@ -13,17 +13,15 @@ export function BrickMark({ className, light }: { className?: string; light?: bo
 
 export function Wordmark({ light }: { light?: boolean }) {
   return (
-    <div className="flex items-center gap-2.5" data-testid="wordmark">
-      <img
-        src="/tveco-logo.svg"
-        alt=""
-        width={36}
-        height={36}
-        className="size-9 shrink-0 rounded-[9px]"
-        draggable={false}
-      />
-      <div className={cn("font-display text-2xl font-semibold tracking-widest", light ? "text-sand" : "text-navy")}>TVECO</div>
-    </div>
+    <img
+      src="/tveco-logo.png"
+      alt="TVECO"
+      width={168}
+      height={48}
+      data-testid="wordmark"
+      className={cn("h-12 w-auto max-w-[11rem] shrink-0 rounded-lg bg-white object-contain", light ? "px-1" : "")}
+      draggable={false}
+    />
   );
 }
 
