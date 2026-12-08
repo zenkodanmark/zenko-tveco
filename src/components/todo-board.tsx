@@ -4,7 +4,7 @@ import { ActionPng, CloseX, SagPng } from "@/components/sag-icons";
 import { CrewTodoOpen } from "@/components/complete-todo";
 import { GpsLink, ReportThumb, TodoPhotos } from "@/components/photo-strip";
 import { DriveFileThumb } from "@/components/drive-photo";
-import { Card, Chip, GhostButton, PrimaryButton, SectionLabel } from "@/components/zenko";
+import { Card, Chip, GhostButton, PrimaryButton, SectionLabel, tvecoLogoSrc } from "@/components/zenko";
 import { TodoHakPair, isTodoLedelseOn } from "@/components/todo-ledelse-hak";
 import { SavePdfButton } from "@/components/save-pdf-button";
 import { shownTodoText } from "@/lib/chat";
@@ -541,7 +541,7 @@ export function TodoDoc({ td, lang }: { td: Todo; lang: Lang }) {
           </h1>
         </div>
         <div className="text-right text-sm">
-          <img src="/tveco-logo.png" alt="TVECO" className="mb-2 ml-auto h-16 w-16 object-contain" />
+          <img src={tvecoLogoSrc} alt="TVECO" className="mb-2 ml-auto h-20 w-20 object-contain" />
           <div className="font-bold">{FIRM}</div>
           <div className="text-muted">CVR {FIRM_CVR}</div>
         </div>

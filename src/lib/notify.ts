@@ -214,7 +214,7 @@ export function flashBrowser(title: string, body: string) {
   if (typeof Notification === "undefined") return;
   if (Notification.permission !== "granted") return;
   try {
-    new Notification(title, { body, icon: "/tveco-logo.png" });
+    new Notification(title, { body, icon: `${(import.meta.env.BASE_URL || "/").replace(/\/$/, "")}/tveco-logo.png?v=t3` });
   } catch {
     /* iframe / denied */
   }

@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { tvecoLogoSrc } from "@/components/zenko";
 import { FIRM_CVR, FIRM_MAIL } from "@/lib/seed";
 import type { LedelseReply } from "@/lib/types";
 
@@ -63,7 +64,7 @@ export function AsBlanket({
           {title ? <p className="mt-1 text-lg text-gray-700">{title}</p> : null}
         </div>
         <div className="text-right text-sm">
-          <img src="/tveco-logo.png" alt="TVECO" className="mb-2 ml-auto h-16 w-16 object-contain" />
+          <img src={tvecoLogoSrc} alt="TVECO" className="mb-2 ml-auto h-20 w-20 object-contain" />
           <div className="font-bold">TVECO</div>
           <div className="text-gray-700">CVR: {FIRM_CVR}</div>
           <div className="text-gray-700">{FIRM_MAIL}</div>

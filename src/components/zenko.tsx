@@ -11,15 +11,20 @@ export function BrickMark({ className, light }: { className?: string; light?: bo
   );
 }
 
+export const tvecoLogoSrc = `${(import.meta.env.BASE_URL || "/").replace(/\/$/, "")}/tveco-logo.png?v=t3`;
+
 export function Wordmark({ light }: { light?: boolean }) {
   return (
     <img
-      src="/tveco-logo.png"
+      src={tvecoLogoSrc}
       alt="TVECO"
-      width={168}
-      height={48}
+      width={220}
+      height={72}
       data-testid="wordmark"
-      className={cn("h-12 w-auto max-w-[11rem] shrink-0 rounded-lg bg-white object-contain", light ? "px-1" : "")}
+      className={cn(
+        "h-[4.5rem] w-auto max-w-[13.5rem] shrink-0 rounded-xl bg-white object-contain p-1",
+        light ? "shadow-sm" : "",
+      )}
       draggable={false}
     />
   );
