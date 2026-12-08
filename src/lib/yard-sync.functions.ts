@@ -97,7 +97,7 @@ export const saveYardChat = createServerFn({ method: "POST" })
       const text = (data.chat.translations?.da ?? data.chat.original ?? "").slice(0, 80);
       const title = "Ny chatbesked";
       const body = `${nameOf(data.chat.fromId)}: ${text}`;
-      await sendPush({ kind: "chat", title, body, url: "/svend?open=chat", toIds, actorId: data.actorId });
+      await sendPush({ kind: "chat", title, body, url: "/svend", toIds, actorId: data.actorId });
       await sendSlack({ title, body });
       return { ok: true as const };
     } catch {

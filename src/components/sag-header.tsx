@@ -4,7 +4,6 @@ import { FacePhoto } from "@/components/face-photo";
 import { MasterOnSiteBar } from "@/components/master-on-site";
 import { GhostButton, PrimaryButton } from "@/components/zenko";
 import { CloseX } from "@/components/sag-icons";
-import { setCrewSag } from "@/lib/crew-sag";
 import { t } from "@/lib/i18n";
 import { fiveYearDate, fmtDaDate, handoverDate, oneYearDate, reviewUrgency } from "@/lib/job-archive";
 import { presentOnProject } from "@/lib/on-site";
@@ -158,7 +157,6 @@ function statusLine(project: Project, lang: Lang) {
 export function JobCrewFaces({ projectId }: { projectId: string }) {
   const employees = useYard((s) => s.employees);
   const days = useYard((s) => s.days);
-  const setOpenChatWith = useYard((s) => s.setOpenChatWith);
   const me = useSessionEmployee();
   const crew = presentOnProject(employees, days, projectId).sort((a, b) => {
     const rank = (id: string) => (id === "emp-ole" ? 0 : id === "emp-federico" ? 1 : 100);
@@ -193,19 +191,8 @@ export function JobCrewFaces({ projectId }: { projectId: string }) {
           );
         }
         return (
-          <li key={e.id}>
-            <button
-              type="button"
-              aria-label={e.name}
-              data-testid={`job-crew-${e.id}`}
-              onClick={() => {
-                setCrewSag(projectId);
-                setOpenChatWith(e.id, projectId);
-              }}
-              className="flex w-[42px] flex-col items-center gap-0.5"
-            >
-              {face}
-            </button>
+          <li key={e.id} className="flex w-[42px] flex-col items-center gap-0.5" data-testid={`job-crew-${e.id}`}>
+            {face}
           </li>
         );
       })}

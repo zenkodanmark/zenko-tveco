@@ -16,8 +16,7 @@ export function useDeepOpen(setTab: (id: string) => void, master: boolean) {
           /* */
         }
       }
-    } else if (open === "chat") setTab("chat");
-    else if (open === "todo") setTab(master ? "board" : "today");
+    } else if (open === "todo") setTab(master ? "board" : "today");
     else if (open === "ks") setTab(master ? "reports" : "ks");
     else if (open === "folk" || open === "tid") setTab(master ? "folk" : "today");
     else if (open === "ma") {

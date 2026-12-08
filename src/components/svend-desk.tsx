@@ -1,7 +1,6 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { BottomNav } from "@/components/bottom-nav";
-import { ChatPane, UnreadChatBanner } from "@/components/chat-messenger";
 import { ClientOnly } from "@/components/client-only";
 import { CreateJobForm } from "@/components/create-job";
 import { CrewSagBot } from "@/components/crew-sag-bot";
@@ -29,7 +28,6 @@ import { useDeepOpen } from "@/lib/open-deep";
 import { acceptPin } from "@/lib/pin-enter";
 import { isLoggedOut, pathForRole, readDeviceUser } from "@/lib/device-auth";
 import { setCrewSag } from "@/lib/crew-sag";
-import { unreadChatCount } from "@/lib/chat";
 import { copenhagenDate, copenhagenTime, findControlPoint, isMasterRole } from "@/lib/seed";
 import { activeAssigned, todayLog, useSessionEmployee, useYard } from "@/lib/store";
 import type { Employee, GpsFix, KsPhoto, KsReport, Lang, Project } from "@/lib/types";
@@ -58,7 +56,7 @@ const CrewKsPrint = lazy(async () => {
   };
 });
 
-type Tab = "today" | "case" | "ks" | "chat" | "me";
+type Tab = "today" | "case" | "ks" | "me";
 
 export function SvendDesk() {
   const nav = useNavigate();
@@ -69,18 +67,9 @@ export function SvendDesk() {
   const days = useYard((s) => s.days) ?? {};
   const projects = useYard((s) => s.projects) ?? [];
   const assignments = useYard((s) => s.assignments) ?? [];
-  const chats = useYard((s) => s.chats) ?? [];
-  const chatSeenAt = useYard((s) => s.chatSeenAt) ?? {};
-  const threadSeenAt = useYard((s) => s.threadSeenAt) ?? {};
-  const markChatSeen = useYard((s) => s.markChatSeen);
   const login = useYard((s) => s.login);
   const [tab, setTab] = useState<Tab>("today");
   useDeepOpen(setTab as (id: string) => void, false);
-  const openChatWith = useYard((s) => s.openChatWith);
-  const chatJob = useYard((s) => s.openChatJobId);
-  useEffect(() => {
-    if (openChatWith) setTab("chat");
-  }, [openChatWith]);
   const day = emp ? todayLog(emp.id, days) : null;
   const jobs = emp ? activeAssigned(emp.id, emp.role, projects, assignments) : [];
 
@@ -107,18 +96,11 @@ export function SvendDesk() {
     void nav({ to: "/" });
   }, [ready, emp, nav, login, search.e, search.p]);
 
-  useEffect(() => {
-    if (tab === "chat" && emp) markChatSeen(emp.id);
-  }, [tab, emp, markChatSeen, chats.length]);
-
   if (!emp || !day) return <LoginSplash />;
 
-  const unread = unreadChatCount(chats, emp, assignments, chatSeenAt[emp.id], threadSeenAt);
-  const pick = chatJob || day.projectId || jobs[0]?.id || "job-hillerodsholm";
   const tabs = [
     { id: "today" as const, label: t(lang, "tabToday"), icon: "idag" as const },
     { id: "case" as const, label: t(lang, "tabCase"), icon: "sager" as const },
-    { id: "chat" as const, label: t(lang, "tabChat"), icon: "chat" as const, badge: unread },
     { id: "me" as const, label: t(lang, "tabMe"), icon: "mig" as const },
   ];
 
@@ -132,7 +114,6 @@ export function SvendDesk() {
               lang={lang}
               onOpen={(n) => {
                 if (n.kind === "ks") setTab("case");
-                else if (n.kind === "chat") setTab("chat");
                 else setTab("today");
               }}
             />
@@ -156,17 +137,11 @@ export function SvendDesk() {
         </div>
       </header>
       <div className="h-1.5 bg-brick" />
-      {unread > 0 && tab !== "chat" ? (
-        <div className="mx-auto max-w-lg px-4 pt-3">
-          <UnreadChatBanner lang={lang} count={unread} onOpen={() => setTab("chat")} />
-        </div>
-      ) : null}
       <PushBanner lang={lang} />
       <div className="mx-auto max-w-lg px-4 py-4">
         {tab === "today" ? <TodayTab lang={lang} /> : null}
         {tab === "case" ? <CaseTab lang={lang} jobs={jobs} /> : null}
         {tab === "ks" ? <KsTab lang={lang} /> : null}
-        {tab === "chat" ? <ChatPane lang={lang} projectId={pick} /> : null}
         {tab === "me" ? <MePane lang={lang} /> : null}
       </div>
       <BottomNav items={tabs} value={tab} onChange={(id) => setTab(id as Tab)} iconPx={56} roomy />
